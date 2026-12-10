@@ -57,6 +57,30 @@ var Confeti = (function(){
   return {lanzar:lanzar, rafaga:rafaga};
 })();
 
+/* ---------- la página baja sola, despacio ----------
+   Empieza unos segundos después de soplar la vela. En cuanto el invitado toca,
+   desliza o usa el teclado, se detiene para siempre y lo deja manejar a él. */
+function deslizar(){
+  var vel = 48;                                   // píxeles por segundo
+  var parado = false, y = scrollY, prev = 0, raf = 0;
+  function parar(){ parado = true; cancelAnimationFrame(raf); quitar(); }
+  var evs = ['touchstart','wheel','mousedown','keydown'];
+  function quitar(){ evs.forEach(function(e){ removeEventListener(e, parar, true); }); }
+  evs.forEach(function(e){ addEventListener(e, parar, {capture:true, passive:true}); });
+  function paso(t){
+    if (parado) return;
+    if (prev) {
+      var fin = document.documentElement.scrollHeight - innerHeight;
+      if (Math.abs(scrollY - y) > 40) y = scrollY;  // si algo movió la página, seguir desde ahí
+      y = Math.min(fin, y + vel * Math.min(.05, (t - prev) / 1000));
+      scrollTo(0, y);
+      if (y >= fin - 1) { parar(); return; }
+    }
+    prev = t; raf = requestAnimationFrame(paso);
+  }
+  raf = requestAnimationFrame(paso);
+}
+
 /* ---------- intro: una velita ---------- */
 function abrirPagina(){
   document.body.classList.remove('cerrado');
@@ -105,6 +129,7 @@ function abrirPagina(){
       setTimeout(function(){ intro.classList.add('fuera'); },4300);
     }
     setTimeout(function(){ intro.style.display='none'; },5400);
+    setTimeout(deslizar,7000);
   }
   pastel.addEventListener('click',apagar);
   pastel.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); apagar(); } });
