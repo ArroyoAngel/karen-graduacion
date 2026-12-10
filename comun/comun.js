@@ -15,8 +15,14 @@ var qs = new URLSearchParams(location.search);
 var nombre = (qs.get('n') || '').trim();
 var primer = nombre.split(/\s+/)[0];
 
+/* ---------- siempre empezar arriba (el navegador recuerda dónde se quedó al recargar) ---------- */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+scrollTo(0, 0);
+
 /* ---------- invitado ---------- */
-if ($('paraNombre')) { $('paraNombre').textContent = nombre; if (!nombre) { $('paraNombre').hidden = true; if ($('paraEtq')) $('paraEtq').hidden = true; } }
+if ($('paraNombre')) { $('paraNombre').textContent = nombre;
+  if (!nombre) { $('paraNombre').hidden = true; if ($('paraEtq')) $('paraEtq').hidden = true;
+    var caja = $('paraNombre').closest('.para'); if (caja) caja.style.display = 'none'; } }
 if (nombre && $('personal')) { $('personal').textContent = primer + ', quiero que estés ahí.'; $('personal').hidden = false; }
 if (nombre && $('rsvpTitulo')) $('rsvpTitulo').textContent = primer + ', ¿me acompañas?';
 
