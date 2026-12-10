@@ -63,28 +63,19 @@ var Confeti = (function(){
   return {lanzar:lanzar, rafaga:rafaga};
 })();
 
-/* ---------- la página baja sola, despacio ----------
-   Empieza unos segundos después de soplar la vela. En cuanto el invitado toca,
-   desliza o usa el teclado, se detiene para siempre y lo deja manejar a él. */
-function deslizar(){
-  var vel = 48;                                   // píxeles por segundo
-  var parado = false, y = scrollY, prev = 0, raf = 0;
-  function parar(){ parado = true; cancelAnimationFrame(raf); quitar(); }
-  var evs = ['touchstart','wheel','mousedown','keydown'];
-  function quitar(){ evs.forEach(function(e){ removeEventListener(e, parar, true); }); }
-  evs.forEach(function(e){ addEventListener(e, parar, {capture:true, passive:true}); });
-  function paso(t){
-    if (parado) return;
-    if (prev) {
-      var fin = document.documentElement.scrollHeight - innerHeight;
-      if (Math.abs(scrollY - y) > 40) y = scrollY;  // si algo movió la página, seguir desde ahí
-      y = Math.min(fin, y + vel * Math.min(.05, (t - prev) / 1000));
-      scrollTo(0, y);
-      if (y >= fin - 1) { parar(); return; }
-    }
-    prev = t; raf = requestAnimationFrame(paso);
-  }
-  raf = requestAnimationFrame(paso);
+/* ---------- aviso "Desliza para ver más" ----------
+   Aparece unos segundos después de soplar la vela y se va en cuanto el invitado baja. */
+function avisoDeslizar(){
+  if (scrollY > 60) return;
+  var a = document.createElement('div'); a.className = 'desliza'; a.setAttribute('aria-hidden','true');
+  a.innerHTML = 'Desliza para ver más<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  document.body.appendChild(a);
+  requestAnimationFrame(function(){ a.classList.add('ver'); });
+  function fuera(){ if (scrollY < 60) return; removeEventListener('scroll', fuera); a.classList.remove('ver'); setTimeout(function(){ a.remove(); }, 600); }
+  addEventListener('scroll', fuera, {passive:true});
+  // se esconde solo a los 6 s para no tapar la portada; vuelve una vez si aún no bajó
+  setTimeout(function(){ a.classList.remove('ver'); }, 6000);
+  setTimeout(function(){ if (scrollY < 60 && a.isConnected) { a.classList.add('ver'); setTimeout(function(){ a.classList.remove('ver'); }, 5000); } }, 14000);
 }
 
 /* ---------- intro: una velita ---------- */
@@ -135,7 +126,7 @@ function abrirPagina(){
       setTimeout(function(){ intro.classList.add('fuera'); },4300);
     }
     setTimeout(function(){ intro.style.display='none'; },5400);
-    setTimeout(deslizar,7000);
+    setTimeout(avisoDeslizar,6500);
   }
   pastel.addEventListener('click',apagar);
   pastel.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); apagar(); } });
