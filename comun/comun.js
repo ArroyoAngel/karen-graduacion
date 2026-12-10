@@ -63,6 +63,69 @@ var Confeti = (function(){
   return {lanzar:lanzar, rafaga:rafaga};
 })();
 
+/* ---------- recorrido automático por tramos ----------
+   Va rápido hasta la siguiente parte de la invitación, ahí baja casi a paso lento
+   unos segundos (para leer) y vuelve a acelerar. La velocidad cambia siempre suave:
+   la posición sigue una curva cuya velocidad empieza y termina en la velocidad lenta.
+   Si el invitado toca o desliza, se pausa; retoma sola cuando deja de tocar. */
+var RECORRIDO = {
+  lento: 14,        // px/s mientras "se detiene" a mostrar una parte
+  pausa: 3.6,       // s en cada parte (la tipa, un poco más)
+  rapido: 420,      // px/s promedio al pasar a la siguiente parte
+  retoma: 5         // s sin tocar para retomar
+};
+function recorrido(){
+  var R = RECORRIDO, raf = 0, fase = 'pausa', t0 = 0, y0 = 0, dist = 0, dur = 0, ult = 0, y = scrollY, tocado = 0, fin = false;
+  function finDoc(){ return document.documentElement.scrollHeight - innerHeight; }
+  function topAbs(e){ var r = e.getBoundingClientRect(); return r.top + scrollY; }
+  // siguiente parada: el primer bloque que esté al menos 45 % de pantalla más abajo
+  function siguiente(){
+    var lim = y + innerHeight * .45, mejor = null;
+    document.querySelectorAll('section, .rv, #tipaJuego, .mapa, .boleto, .nota-p, footer').forEach(function(e){
+      if (!e.offsetParent && e.tagName !== 'FOOTER') return;
+      var t = topAbs(e) - innerHeight * .14;
+      if (t > lim && (mejor === null || t < mejor.t)) mejor = {t: t, e: e};
+    });
+    return mejor;
+  }
+  var pausaAct = R.pausa;
+  function empezarTramo(ahora){
+    var s = siguiente(), meta = s ? Math.min(s.t, finDoc()) : finDoc();
+    if (meta - y < 4) { fin = true; return; }
+    y0 = y; dist = meta - y; dur = Math.max(1.4, Math.min(3, dist / R.rapido));
+    pausaAct = (s && s.e.querySelector && (s.e.id === 'tipaJuego' || s.e.querySelector('#tipaJuego'))) ? R.pausa + 2 : R.pausa;
+    fase = 'tramo'; t0 = ahora;
+  }
+  // curva "smootherstep": su pendiente es 0 al inicio y al final, así la velocidad
+  // sale y llega exactamente a la velocidad lenta, sin saltos.
+  function curva(u){ return u * u * u * (u * (u * 6 - 15) + 10); }
+  function paso(ahora){
+    raf = requestAnimationFrame(paso);
+    if (!ult) { ult = ahora; t0 = ahora; return; }
+    var dt = Math.min(.05, (ahora - ult) / 1000); ult = ahora;
+    if (tocado) return;
+    if (Math.abs(scrollY - y) > 30) { y = scrollY; if (fase === 'tramo') { fase = 'pausa'; t0 = ahora; } }  // el invitado movió la página
+    if (fase === 'pausa') {
+      y = Math.min(finDoc(), y + R.lento * dt);
+      if ((ahora - t0) / 1000 >= pausaAct) empezarTramo(ahora);
+    } else {
+      var u = Math.min(1, (ahora - t0) / 1000 / dur);
+      var lentoT = R.lento * dur * u;                       // lo que avanzaría a paso lento
+      y = y0 + lentoT + (dist - R.lento * dur) * curva(u);
+      if (u >= 1) { fase = 'pausa'; t0 = ahora; }
+    }
+    scrollTo(0, y);
+    if (fin || y >= finDoc() - 1) { cancelAnimationFrame(raf); quitar(); }
+  }
+  var timer = 0, evs = ['touchstart','wheel','mousedown','keydown'];
+  function toque(){ tocado = 1; clearTimeout(timer);
+    timer = setTimeout(function(){ tocado = 0; y = scrollY; fase = 'pausa'; t0 = performance.now(); pausaAct = 1.2; }, R.retoma * 1000); }
+  function quitar(){ evs.forEach(function(e){ removeEventListener(e, toque, true); }); }
+  evs.forEach(function(e){ addEventListener(e, toque, {capture:true, passive:true}); });
+  pausaAct = 1;   // en la portada: un instante y arranca
+  raf = requestAnimationFrame(paso);
+}
+
 /* ---------- aviso "Desliza para ver más" ----------
    Aparece unos segundos después de soplar la vela y se va en cuanto el invitado baja. */
 function avisoDeslizar(){
@@ -126,7 +189,7 @@ function abrirPagina(){
       setTimeout(function(){ intro.classList.add('fuera'); },4300);
     }
     setTimeout(function(){ intro.style.display='none'; },5400);
-    setTimeout(avisoDeslizar,6500);
+    setTimeout(recorrido,6500);
   }
   pastel.addEventListener('click',apagar);
   pastel.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); apagar(); } });
