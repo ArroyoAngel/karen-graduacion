@@ -1,0 +1,83 @@
+/* ====== Base común de las 4 versiones de Karen (intro de la velita + tipa-juego) ====== */
+/* Todo a oscuras: solo la llamita ilumina el pastel. Al apagarla se "encienden las luces" y aparece la página. */
+.intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;
+  background-color:#060405;color:#f4e3c3;transition:background-color 1.4s ease .5s,opacity .9s ease,visibility .9s}
+.intro .in-sup,.intro .in-pista{position:relative;z-index:1}
+.intro.luz{background-color:rgba(6,4,5,0);pointer-events:none}
+.intro.fuera{opacity:0;visibility:hidden}
+.intro .in-sup{font:600 12px/1.4 var(--in-fuente,system-ui);letter-spacing:.32em;text-transform:uppercase;opacity:.55;text-align:center;transition:opacity .5s}
+.intro svg.in-pastel{width:min(64vw,260px);height:auto;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;transition:filter .5s,opacity .9s ease .4s}
+.intro .apagon{opacity:0;transition:opacity .45s}
+.intro.listo .apagon{opacity:.9}
+.intro .luzVela{animation:luzVela 2.4s ease-in-out infinite alternate;transform-origin:150px 50px;transition:opacity .35s}
+@keyframes luzVela{0%{opacity:.85;transform:scale(1)}40%{opacity:1;transform:scale(1.04)}70%{opacity:.8;transform:scale(.98)}100%{opacity:.95;transform:scale(1.02)}}
+.intro.listo .luzVela{opacity:0;animation:none}
+.intro svg.in-pastel:focus-visible{outline:2px dashed currentColor;outline-offset:8px;border-radius:12px}
+.intro .in-pista{font:700 13px/1.4 var(--in-fuente,system-ui);letter-spacing:.24em;text-transform:uppercase;text-align:center;animation:inLate 1.8s ease-in-out infinite;transition:opacity .4s}
+.intro .in-pista small{display:block;font-weight:500;letter-spacing:.12em;opacity:.7;margin-top:4px;text-transform:none;font-size:13px}
+.intro.listo .in-pista,.intro.listo .in-sup{opacity:0;animation:none}
+@keyframes inLate{50%{opacity:.45}}
+.intro .llama{transform-origin:150px 50px;animation:llama 1.1s ease-in-out infinite alternate}
+@keyframes llama{to{transform:scale(1.06,.92) skewX(3deg)}}
+.intro .halo{animation:halo 1.6s ease-in-out infinite alternate;transform-origin:150px 44px}
+@keyframes halo{to{transform:scale(1.15);opacity:.7}}
+.intro .humo{opacity:0;stroke-dasharray:70;stroke-dashoffset:70}
+.intro.listo .llama,.intro.listo .halo{opacity:0;transition:opacity .25s}
+.intro.listo .humo{animation:humo 1.6s ease-out forwards}
+@keyframes humo{0%{opacity:.8;stroke-dashoffset:70}60%{opacity:.4}100%{opacity:0;stroke-dashoffset:0;transform:translateY(-14px)}}
+.intro.luz svg.in-pastel{opacity:0}
+/* modo claro (Polaroid): sin oscuridad, el fondo de la versión */
+.intro.claro{background:var(--in-fondo,#f6efe6);color:var(--in-texto,#3b2a2f)}
+.intro.claro .in-sup{opacity:.75}
+.intro.claro .luzVela,.intro.claro .sombraVela,.intro.claro .apagon{display:none}
+.intro.claro.luz svg.in-pastel{opacity:.15}
+.intro.claro .in-feliz{color:inherit;text-shadow:none;transition-delay:.2s}
+.intro .in-feliz{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) scale(.8);text-align:center;opacity:0;pointer-events:none;color:#fff;
+  transition:opacity .8s .9s,transform 1s .9s cubic-bezier(.2,1.4,.4,1);font-family:var(--in-titulo,var(--in-fuente,serif));text-shadow:0 2px 18px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.5)}
+.intro.luz .in-feliz{opacity:1;transform:translateY(-50%) scale(1)}
+.intro.fuera .in-feliz{transition:opacity .9s}
+.intro .in-feliz b{display:block;font-size:clamp(40px,12vw,72px);line-height:1;color:var(--in-acento,#ffd56b)}
+.intro .in-feliz span{display:block;margin-top:12px;font-size:clamp(20px,6vw,30px)}
+
+/* ====== Ubicación ====== */
+.ubic{display:grid;gap:12px;margin-top:30px}
+.mapa{position:relative;width:100%;aspect-ratio:4/3;border-radius:var(--mapa-radio,16px);overflow:hidden;background:rgba(127,127,127,.15)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.btn svg.pin{width:18px;height:18px}
+
+canvas.confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+/* ====== Tipa (juego) ====== */
+.tj{width:100%;max-width:440px;margin:0 auto;user-select:none;-webkit-user-select:none}
+.tj-escena{position:relative;width:100%;aspect-ratio:1/1.02;touch-action:none}
+.tj-foto{position:absolute;left:50%;top:3%;width:40%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);object-fit:cover;
+  border:4px solid var(--tj-borde,#fff);box-shadow:0 10px 30px -10px rgba(0,0,0,.5);z-index:1}
+.tj-cinta{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2;pointer-events:none}
+.tj-prendidos{position:absolute;inset:0;z-index:3;pointer-events:none}
+.tj-b{position:absolute;width:28%;transform-origin:50% 6%;will-change:transform}
+.tj-b.cae{transition:transform .7s cubic-bezier(.2,1.25,.35,1)}
+.tj-b.prendido{animation:mece 3.2s ease-in-out infinite alternate}
+.tj-b svg.alfiler{position:absolute;left:50%;top:-9px;width:44%;transform:translateX(-50%) rotate(-8deg);z-index:2}
+@keyframes mece{from{rotate:-2deg}to{rotate:2deg}}
+.billete{display:block;width:100%;height:auto;border-radius:5px;box-shadow:0 8px 14px -6px rgba(0,0,0,.45)}
+.tj-bandeja{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 8px;justify-content:center}
+.tj-bandeja button{flex:none;width:calc(33.3% - 6px);max-width:120px;padding:0;border:0;background:none;cursor:grab;touch-action:none;transition:transform .15s}
+.tj-bandeja button:active{transform:scale(.93) rotate(-3deg)}
+.tj-arrastre{position:fixed;z-index:70;width:104px;pointer-events:none;transform:rotate(-6deg) scale(1.08);filter:drop-shadow(0 12px 14px rgba(0,0,0,.35))}
+.tj-pie{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;margin-top:4px}
+.tj-msg{font:600 15px/1.3 var(--tj-fuente,system-ui);color:var(--tj-texto,inherit);opacity:0;transform:translateY(6px);transition:.35s}
+.tj-msg.ver{opacity:1;transform:none}
+.tj-quitar{border:1px solid currentColor;background:none;color:var(--tj-texto,inherit);font:600 12px/1 var(--tj-fuente,system-ui);letter-spacing:.08em;
+  padding:9px 12px;border-radius:99px;cursor:pointer;opacity:.75;flex:none}
+.tj-quitar[hidden]{display:none}
+.tj-nota{font:500 12px/1.4 var(--tj-fuente,system-ui);color:var(--tj-texto,inherit);opacity:.6;text-align:center;margin-top:6px}
+
+/* ====== Tipa por QR (solo en la versión con QR) ====== */
+.tj-qr{margin:22px auto 0;max-width:330px;background:#fff;color:#1d1416;border-radius:18px;padding:20px 18px 18px;text-align:center;box-shadow:0 16px 36px -18px rgba(0,0,0,.55)}
+.tj-qr-t{font:800 13px/1 var(--tj-fuente,system-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--tj-cinta,#d7263d)}
+.tj-qr-s{font:500 14px/1.45 var(--tj-fuente,system-ui);margin:10px 0 14px;opacity:.85}
+.tj-qr img{display:block;width:100%;max-width:260px;height:auto;margin:0 auto;border-radius:8px}
+.tj-qr-b{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:99px;background:var(--tj-cinta,#d7263d);color:#fff;font:700 14px/1 var(--tj-fuente,system-ui);letter-spacing:.06em;text-decoration:none}
+.tj-qr-n{font:500 11.5px/1.4 var(--tj-fuente,system-ui);opacity:.6;margin-top:12px}
+
+@media (prefers-reduced-motion:reduce){.tj-b.prendido,.intro .llama,.intro .halo,.intro .in-pista{animation:none}}
