@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitación de Karen Anjhelin</title>
+<meta name="description" content="Te invito a mi cumpleaños y graduación del colegio · Viernes 11 de diciembre, 8:00 p. m.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Invitación de Karen Anjhelin">
+<meta property="og:description" content="Te invito a mi cumpleaños y graduación del colegio · Viernes 11 de diciembre, 8:00 p. m.">
+<meta property="og:url" content="https://arroyoangel.github.io/karen-graduacion/">
+<meta property="og:image" content="https://arroyoangel.github.io/karen-graduacion/karen.png">
+<meta name="theme-color" content="#6b1626">
+<meta name="claude:search" content="Invitación digital de Karen Anjhelin Cala Guzmán a la celebración de su cumpleaños y su graduación del colegio, el viernes 11 de diciembre a las 8:00 p. m. Empieza con un sobre color vino con sello dorado; al tocarlo se abre, suena la canción de graduación y aparece la hoja con su fotografía y los datos de la fiesta. Tarjeta vertical de papel crema con flores en relieve, un moño de cinta vino y letras gruesas con cursiva.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@500;700&family=Rozha+One&family=Yesteryear&display=swap">
+<style>
+/* Plan: sobre vino al inicio; al abrirlo sale una hoja crema con flores en relieve, cinta vino a la izquierda y letras vino oscuro. */
+:root{color-scheme:light;--fondo:#2a070f;--papel:#ece8e0;--relieve:#f4f1ea;--vino:#6b1626;--tinta:#3b0a12;--oro:#b08a3c;
+--titulo:'Rozha One','Bodoni MT',Georgia,serif;--cuerpo:'Hepta Slab',Rockwell,Georgia,serif;--cursiva:'Yesteryear','Brush Script MT',cursive}
+html,body{margin:0;height:100%}
+body{background:var(--fondo);color:var(--tinta);font-family:var(--cuerpo);font-weight:500;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+body.cerrado{overflow:hidden}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="cerrado">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs><linearGradient id="saten" x1="0" x2="1"><stop offset="0" stop-color="#2b060e"/><stop offset=".5" stop-color="#6b1626"/><stop offset="1" stop-color="#2b060e"/></linearGradient></defs>
+ <symbol id="flor" viewBox="-64 -64 128 128"><g fill="#efebe4" stroke="#f8f6f1" stroke-width="1.5"><path d="M0 0C-22-18-20-52 0-58 20-52 22-18 0 0Z"/><path d="M0 0C-22-18-20-52 0-58 20-52 22-18 0 0Z" transform="rotate(72)"/><path d="M0 0C-22-18-20-52 0-58 20-52 22-18 0 0Z" transform="rotate(144)"/><path d="M0 0C-22-18-20-52 0-58 20-52 22-18 0 0Z" transform="rotate(216)"/><path d="M0 0C-22-18-20-52 0-58 20-52 22-18 0 0Z" transform="rotate(288)"/><circle r="9"/></g></symbol>
+ <symbol id="monito" viewBox="0 0 48 40"><g fill="#3b0a12"><path d="M24 14C16 2 4 2 2 9c-1 7 10 11 22 7Z"/><path d="M24 14C32 2 44 2 46 9c1 7-10 11-22 7Z"/><path d="M22 17 10 38l7-4 3 6 5-22Z"/><path d="M26 17l12 21-7-4-3 6-5-22Z"/><circle cx="24" cy="15" r="4.5"/></g></symbol>
+ <symbol id="corazon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></symbol>
+</svg>
+
+<style>
+.inicio{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:16px;background:radial-gradient(circle at 50% 35%,#f4f0e8,#d9d0c1);transition:opacity .6s}
+.inicio.fuera{opacity:0;pointer-events:none}
+.sobre{position:relative;width:min(88vw,380px);aspect-ratio:5/4;padding:0;border:0;background:none;--q:calc(min(88vw,380px)/100);perspective:900px;filter:drop-shadow(0 16px 22px rgba(42,7,15,.45))}
+.sobre>*{position:absolute}
+.s-fondo{inset:0;background:#3d0a14;border-radius:8px}
+.s-carta{left:7%;right:7%;top:8%;height:84%;background:var(--papel);border-radius:4px;display:grid;place-items:center;font-family:var(--cursiva);font-size:calc(var(--q)*9);color:var(--tinta);transition:transform .9s .55s;z-index:1}
+.s-frente{inset:0;border-radius:8px;background:linear-gradient(180deg,#7a1a2c,#4a0d19);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);z-index:2}
+.s-texto{left:8%;right:8%;bottom:6%;font-family:var(--cursiva);font-size:calc(var(--q)*7.2);line-height:1.2;color:#f6efe2;text-align:center;z-index:2}
+.s-solapa{left:0;right:0;top:0;height:54%;background:linear-gradient(180deg,#5a1020,#86203a);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:3}
+.s-sello{left:50%;top:52%;width:calc(var(--q)*19);height:calc(var(--q)*19);margin:calc(var(--q)*-9.5) 0 0 calc(var(--q)*-9.5);border-radius:50%;background:radial-gradient(circle at 35% 30%,#e7cd86,#b08a3c 55%,#86661f);box-shadow:0 4px 8px rgba(0,0,0,.4),inset 0 0 0 calc(var(--q)*1.4) rgba(134,102,31,.55);display:grid;place-items:center;color:#6b5013;z-index:4;transition:opacity .3s}
+.s-sello svg{width:calc(var(--q)*8);height:calc(var(--q)*8)}
+.abierto .s-solapa{transform:rotateX(180deg);z-index:0}
+.abierto .s-sello{opacity:0}
+.abierto .s-carta{transform:translateY(-62%)}
+.pista{font-weight:700;font-size:15px;letter-spacing:2px;color:var(--tinta);animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{opacity:.45}}
+</style>
+<div class="inicio" id="inicio">
+ <button type="button" class="sobre" id="sobre" aria-label="Te invito a mi cumpleaños y graduación. Abrir la invitación">
+  <span class="s-fondo"></span>
+  <span class="s-carta">Para ti</span>
+  <span class="s-frente"></span>
+  <span class="s-texto">Te invito a mi cumpleaños y graduación</span>
+  <span class="s-solapa"></span>
+  <span class="s-sello"><svg aria-hidden="true"><use href="#corazon"/></svg></span>
+ </button>
+ <p class="pista">TOCA EL SOBRE PARA ABRIR</p>
+</div>
+
+<style>
+.pagina{padding:24px 14px 40px;display:flex;justify-content:center}
+.hoja{position:relative;width:100%;max-width:460px;background:var(--papel);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.hoja.sale{animation:sale .9s ease-out}
+@keyframes sale{from{transform:translateY(60px);opacity:.3}}
+.relieve{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(1.5px 2px 1.5px rgba(90,70,50,.2)) drop-shadow(-1px -1px 1px rgba(255,255,255,.9))}
+.relieve svg{position:absolute}
+.cinta{position:absolute;left:-14px;top:30px;width:40%;height:auto;filter:drop-shadow(4px 6px 6px rgba(42,7,15,.35))}
+.zona{position:relative;margin-left:36%;padding:34px 18px 0 0;min-height:490px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+h1{margin:0;font-family:var(--titulo);font-weight:400;font-size:clamp(34px,11.2vw,50px);line-height:1;color:var(--tinta)}
+h1 em{display:block;margin-top:-6px;font-family:var(--cursiva);font-style:normal;font-size:.9em;transform:rotate(-5deg)}
+.foto{display:block;width:100%;max-width:250px;aspect-ratio:13/10;object-fit:cover;object-position:60% 30%;border-radius:50%;border:3px solid var(--tinta);box-shadow:0 0 0 6px var(--papel),0 0 0 7px rgba(59,10,18,.5)}
+.fuerte{font-weight:700}
+.dos{display:flex;flex-direction:column;gap:10px;align-items:center;width:100%}
+.dos div{display:flex;align-items:center;gap:10px;font-family:var(--titulo);font-size:17px;line-height:1.15;letter-spacing:.5px;text-align:left}
+.dos svg{flex:none;width:36px;height:36px;fill:none;stroke:var(--tinta);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<main class="pagina">
+<article class="hoja" id="hoja">
+ <div class="relieve" aria-hidden="true">
+  <svg width="200" height="200" style="right:-50px;top:-40px"><use href="#flor"/></svg>
+  <svg width="150" height="150" style="right:-50px;top:470px;transform:rotate(20deg)"><use href="#flor"/></svg>
+  <svg width="180" height="180" style="left:-60px;top:640px;transform:rotate(-15deg)"><use href="#flor"/></svg>
+  <svg width="140" height="140" style="left:38%;top:900px;transform:rotate(30deg)"><use href="#flor"/></svg>
+  <svg width="190" height="190" style="right:-60px;top:1060px;transform:rotate(10deg)"><use href="#flor"/></svg>
+  <svg width="210" height="210" style="left:-60px;bottom:-40px;transform:rotate(-25deg)"><use href="#flor"/></svg>
+  <svg width="130" height="130" style="right:6%;bottom:150px;transform:rotate(40deg)"><use href="#flor"/></svg>
+ </div>
+
+ <svg class="cinta" viewBox="0 0 200 620" aria-hidden="true">
+  <path d="M92 128C70 170 50 200 20 230l24 6-4 26c34-42 60-82 68-132Z" fill="#3d0a14"/>
+  <path d="M96 128c24 72-36 152-12 242 16 60-14 130-44 230l38-30 20 26c22-96 52-156 34-236-16-70 18-160-20-234Z" fill="url(#saten)"/>
+  <path d="M96 108C60 60 10 50-10 80c-10 30 40 70 106 42Z" fill="url(#saten)"/>
+  <path d="M104 108c26-58 81-68 92-28 8 38-36 70-92 42Z" fill="url(#saten)"/>
+  <path d="M100 112C80 92 40 88 24 100c20 20 52 24 76 18Z" fill="#24050c"/><path d="M100 112c24-22 64-28 80-14-20 22-54 26-80 20Z" fill="#24050c"/>
+  <ellipse cx="100" cy="114" rx="16" ry="20" fill="#4a0d19"/>
+  <path d="M8 72c26-14 58-6 78 22M190 70c-22-16-56-8-74 20M104 180c8 60-30 120-14 190" fill="none" stroke="#a23a50" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+ </svg>
+
+ <div class="zona">
+  <h1>Invitación<em>Especial</em></h1>
+  <img class="foto" src="karen.png" alt="Fotografía de Karen Anjhelin">
+  <p class="fuerte">Con mucha alegría quiero compartir contigo dos momentos muy importantes de mi vida:</p>
+  <div class="dos">
+   <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 16v8M32 16v8M42 16v8M22 9v1M32 9v1M42 9v1"/><rect x="16" y="24" width="32" height="12" rx="3"/><rect x="8" y="36" width="48" height="18" rx="3"/><path d="M8 44c4 4 8 4 12 0s8-4 12 0 8 4 12 0 8-4 12 0M4 58h56"/></svg><span>MI CUMPLEAÑOS</span></div>
+   <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10 60 22 32 34 4 22Z"/><path d="M16 28v11c0 4 8 7 16 7s16-3 16-7V28M60 22v16"/><rect x="18" y="51" width="28" height="9" rx="4.5"/></svg><span>MI GRADUACIÓN DEL COLEGIO</span></div>
+  </div>
+ </div>
+
+<style>
+.resto{position:relative;padding:30px 26px 40px;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}
+.resto p{max-width:32ch}
+.datos{margin:0;display:flex;flex-direction:column;align-items:center;gap:20px}
+.datos div{display:flex;flex-direction:column;gap:2px}
+.datos dt{font-weight:700;font-size:13px;letter-spacing:3px}
+.datos dd{margin:0;font-family:var(--titulo);line-height:1.15}
+.fecha{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(21px,6.6vw,27px)}
+.fecha svg{flex:none;width:34px;height:28px}
+.hora{font-size:38px}.lugar{font-size:25px}
+.espero{font-family:var(--titulo);font-size:25px;line-height:1.2;max-width:15ch;text-wrap:balance}
+.firma{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding-bottom:8px;border-bottom:2px solid var(--tinta);text-align:right}
+.firma span{font-family:var(--cursiva);font-size:32px;line-height:1.1}
+.firma b{font-family:var(--titulo);font-weight:400;font-size:20px;line-height:1.2;letter-spacing:1px}
+.musica{position:fixed;right:16px;bottom:16px;z-index:5;width:54px;height:54px;border-radius:50%;border:2px solid var(--oro);background:var(--vino);color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.45)}
+.musica svg{width:24px;height:24px}
+.musica[aria-pressed="false"]{background:var(--papel);color:var(--vino)}
+</style>
+ <div class="resto">
+  <p class="fuerte">Después de tantos momentos, aprendizajes y experiencias, quiero celebrar este día tan especial rodeada de las personas que forman parte de mi vida.</p>
+  <p class="fuerte">Por eso, tengo el agrado de invitarte a compartir conmigo esta hermosa celebración.</p>
+  <dl class="datos">
+   <div><dt>FECHA</dt><dd class="fecha"><svg aria-hidden="true"><use href="#monito"/></svg>Viernes 11 de diciembre<svg aria-hidden="true"><use href="#monito"/></svg></dd></div>
+   <div><dt>HORA</dt><dd class="hora">8:00 p.&nbsp;m.</dd></div>
+   <div><dt>LUGAR</dt><dd class="lugar">Mi domicilio</dd></div>
+  </dl>
+  <p class="fuerte">Tu presencia será un regalo muy especial y hará que este momento sea inolvidable.</p>
+  <p class="espero">¡TE ESPERO PARA CELEBRAR JUNTOS!</p>
+  <div class="firma"><span>Con cariño,</span><b>KAREN ANJHELIN<br>CALA GUZMÁN</b></div>
+ </div>
+</article>
+</main>
+
+<audio id="cancion" src="los-graduados.mp3" preload="none" loop></audio>
+<button type="button" class="musica" id="btn-musica" aria-pressed="false" aria-label="Tocar la música">
+ <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v11.2A3.5 3.5 0 1 0 11 17.5V7h7v5.2a3.5 3.5 0 1 0 2 3.3V3H9z"/></svg>
+</button>
+
+<script>
+(function(){
+var F={D4:293.66,E4:329.63,'F#4':369.99,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,G3:196,D3:146.83,C3:130.81};
+var M=[['D4',.75],['D4',.25],['E4',1],['D4',1],['G4',1],['F#4',2],['D4',.75],['D4',.25],['E4',1],['D4',1],['A4',1],['G4',2],['D4',.75],['D4',.25],['D5',1],['B4',1],['G4',1],['F#4',1],['E4',1],['C5',.75],['C5',.25],['B4',1],['G4',1],['A4',1],['G4',2]];
+var B=[[1,'G3'],[4,'D3'],[7,'D3'],[10,'G3'],[13,'G3'],[16,'C3'],[19,'G3'],[21,'D3'],[22,'G3']];
+var beat=.56,ctx=null,master=null,timer=null,on=false;
+var btn=document.getElementById('btn-musica');
+function tone(f,t,d,v){
+ [[1,v],[2,v*.35],[4,v*.12]].forEach(function(p){
+  var o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='sine';o.frequency.value=f*p[0];
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(p[1],t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+Math.max(d,1.4));
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+Math.max(d,1.4)+.05);
+ });
+}
+function loop(t0){
+ var t=t0;
+ M.forEach(function(n){tone(F[n[0]]*2,t,n[1]*beat,.22);t+=n[1]*beat;});
+ B.forEach(function(b){tone(F[b[1]]*2,t0+b[0]*beat,2*beat,.1);});
+ var fin=t+2*beat;
+ timer=setTimeout(function(){if(on)loop(fin);},Math.max(0,(fin-ctx.currentTime-.4)*1000));
+}
+function sintetizar(){
+ try{
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  ctx=new AC();master=ctx.createGain();master.gain.value=.6;master.connect(ctx.destination);
+  if(ctx.resume)ctx.resume();
+  on=true;loop(ctx.currentTime+.1);
+  btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Pausar la música');
+ }catch(e){on=false;}
+}
+var aud=document.getElementById('cancion');
+try{fetch('los-graduados.mp3',{method:'HEAD'}).then(function(r){if(!r.ok)aud=null;},function(){aud=null;});}catch(e){aud=null;}
+function marcar(){on=true;btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Pausar la música');}
+function start(){
+ if(!aud){sintetizar();return;}
+ on=true;
+ try{var p=aud.play();if(p&&p.then)p.then(marcar,function(){on=false;});else marcar();}catch(e){on=false;}
+}
+function stop(){
+ on=false;clearTimeout(timer);
+ if(aud)aud.pause();
+ try{if(ctx)ctx.close();}catch(e){}
+ ctx=null;btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Tocar la música');
+}
+btn.addEventListener('click',function(){on?stop():start();});
+
+var inicio=document.getElementById('inicio'),sobre=document.getElementById('sobre'),hoja=document.getElementById('hoja');
+sobre.addEventListener('click',function(){
+ if(sobre.classList.contains('abierto'))return;
+ if(!on)start();
+ sobre.classList.add('abierto');
+ var lento=!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
+ setTimeout(function(){
+  inicio.classList.add('fuera');document.body.classList.remove('cerrado');window.scrollTo(0,0);hoja.classList.add('sale');
+  setTimeout(function(){inicio.style.display='none';},700);
+ },lento?1700:0);
+});
+})();
+</script>
+</body>
+</html>
